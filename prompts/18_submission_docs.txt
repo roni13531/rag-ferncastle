@@ -1,0 +1,25 @@
+Write the submission documents. Do not commit until I say OK.
+
+1. tests.md:
+   - A summary table T1-T15 with runs 1, 2 and 3 (pass/fail), as in your last report.
+   - For each of the 15 tests, from run 3: customer, message, the bot's full answer, the required facts, pass or fail. Copy the answers exactly from results/run3_test_answers.json.
+   - Revision rounds: what failed in run 1 and why (model vs retrieval), what changed for run 2, what failed in run 2 (T7), what changed for run 3. Mention the extra findings (model converted years to days; T12 calculated before searching in run 2).
+   - Small issues in run 3 that do not fail a test (T3, T4, T8, T10), and that the model's answers vary between runs, with three runs being a small sample.
+   - Rounding: say whether any amount differs by a cent (none, if so).
+
+2. docs/t12-evidence.md, from results/run3_t12_runlog.json: every search (query, sections, scores, short chunk text) and every database read (the SQL, its parameters and the rows), and the calculator call with its inputs and result, in a readable form.
+
+3. README.md, in English:
+   - What the bot does, and how to run it: notebook 1 then notebook 2, the Colab links for both notebooks from my repo, the Colab Secrets needed (names only), and the SQL file to run first.
+   - The model: gpt-6-luna, read from the OPENAI_MODEL secret, one place in the code. Embeddings: text-embedding-3-small.
+   - Chunking and retrieval settings and why (one chunk per subsection, sizes, k=5, Sections 1.2 and 1.3 pinned in the prompt, vector store in schema ferncastle_rag via psycopg, why not the ferncastle schema).
+   - How the bot reads orders (fixed read-only tools, read-only transactions, the customer from config, the same message for another customer's order).
+   - Where the arithmetic happens (calculator tools; policy numbers come from retrieved text; tests enforce no policy numbers in code or prompt).
+   - How the current customer is set, and why the model cannot choose it.
+   - Order notes are treated as data, not instructions.
+   - Evidence: the run log, results/ and docs/t12-evidence.md.
+   - Tools: Codex quota was exhausted until 25.12 and the deadline was 22.12, so the code was written with Claude Code; every prompt is in prompts/.
+   - Known limitations.
+   - A "Reflection" section with a 4-6 sentence draft answering: which test was hardest and why; which failures came from retrieval and which from the model; what to change before real customers use it. Mark it as a draft for me to edit.
+
+4. Run pytest, check the notebooks still have no outputs, run the secret scan, and show me the file list. Wait for my OK.

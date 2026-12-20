@@ -1,0 +1,1 @@
+Run 3 finished in Colab. The new files are in ~/Downloads (the newest test_answers*.json and t12_runlog*.json). Save them as results/run3_test_answers.json and results/run3_t12_runlog.json, then check every answer against the assignment, as for runs 1 and 2, and tell me which tests pass and which fail, with the reason. Do not write tests.md yet and do not commit.
