@@ -1,0 +1,1 @@
+The two files are in ~/Downloads: test_answers.json and t12_runlog.json. Move them into results/ in the project, then check every answer against the assignment and tell me which tests pass and which fail, with the reason. Do not write tests.md yet and do not commit.

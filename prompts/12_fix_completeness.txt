@@ -1,0 +1,6 @@
+Yes, fix them, with these conditions:
+1. Before changing anything, rename the current results to results/run1_test_answers.json and results/run1_t12_runlog.json, so tests.md can report run 1 honestly, failures included.
+2. Keep the completeness checklist generic: rules about the shape of a complete answer that would help any customer, not phrases tailored to T1-T15. No policy numbers or rules in the prompt; the existing test for that must still pass.
+3. Add days_since_delivery as you proposed.
+4. Run pytest and show me the summary.
+5. Then show me the file list and secret scan, and wait for my OK to commit and push, so I can re-run notebook 2 in Colab.

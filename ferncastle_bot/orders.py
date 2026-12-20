@@ -81,6 +81,8 @@ def _shape_orders(rows: list[dict]) -> list[dict]:
                 "delivery_method": r["delivery_method"],
                 "delivery_slot": _date_facts(r["delivery_slot"]),
                 "delivered_date": _date_facts(r["delivered_date"]),
+                # Today minus the delivered date, in calendar days (None if not delivered yet).
+                "days_since_delivery": (TODAY - r["delivered_date"]).days if r["delivered_date"] else None,
                 "delivery_fee_paid": _money(r["delivery_fee"]),
                 "payment_method": r["payment_method"],
                 "items": [],
@@ -140,7 +142,8 @@ def make_order_tools(db: Database) -> list:
     def get_my_orders(config: RunnableConfig) -> str:
         """List ALL orders of the customer you are talking to, newest first, with every item.
         For each order: status, order date, delivery slot, delivered date (each with its
-        weekday and days from today), delivery method and fee paid, and per item: category,
+        weekday and days from today), days_since_delivery (how many days, or nights, the
+        customer has had it), delivery method and fee paid, and per item: category,
         made_to_order, clearance, quantity, unit price paid, assembly fee, current website price.
         Also returns the customer's Club membership. Call this before answering any question
         about the customer's orders, deliveries, returns, refunds or cancellations."""

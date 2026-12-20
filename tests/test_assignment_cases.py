@@ -32,6 +32,7 @@ def test_T2_bed_delivery(my_orders):
     o = order_by_id(data, "FC-24261")
     assert o["status"] == "dispatched"
     assert o["delivery_slot"] == {"date": "2027-02-18", "weekday": "Thursday", "days_from_today": 3}
+    assert o["days_since_delivery"] is None        # not delivered yet
     bed = item(o, "FH-BED-201")
     assert bed["category"] == "beds"
     assert bed["assembly_booked"] is True and bed["assembly_fee_paid"] == 119
@@ -157,6 +158,7 @@ def test_T11_mattress_trial(my_orders):
     mattress = item(o, "FH-MAT-302")
     assert mattress["category"] == "mattresses"
     assert days_between(o["delivered_date"]["date"])["days"] == 70
+    assert o["days_since_delivery"] == 70          # night 70, without a calculator call
     trial = add_days(o["delivered_date"]["date"], MATTRESS_TRIAL_NIGHTS)
     assert trial["end"] == {"date": "2027-03-17", "weekday": "Wednesday"}
     q = refund_quote([{"label": mattress["product"], "unit_price_paid": mattress["unit_price_paid"],
