@@ -1,0 +1,31 @@
+Step 0: Save this exact prompt as prompts/01_setup_and_plan.txt inside the new project folder (create the folder first, see step 1).
+
+Context: I am a student. Homework: "Ferncastle Support Bot: RAG Meets the Orders Database". I must deliver a public GitHub repo with Colab notebooks, prompts/, README.md and tests.md. The homework says to use Codex, but my Codex quota is exhausted until 25.12 and the deadline is 22.12, so I am using Claude Code; this will be stated in the README. Save every prompt I give you in prompts/ as numbered .txt files.
+
+Step 1 - Project folder:
+- Create ~/Documents/langgraph/rag-ferncastle, run git init with branch main, and add remote origin https://github.com/roni13531/rag-ferncastle.git (an empty public repo I created).
+- Copy from ~/Downloads/rag-ferncastle: Ferncastle_Home_Policy.pdf -> data/Ferncastle_Home_Policy.pdf, and the data/ folder (ferncastle_seed.sql and 4 CSV files) -> data/.
+- Create .gitignore for: .env, .venv/, __pycache__/, .ipynb_checkpoints/, .DS_Store, reference/.
+
+Step 2 - Reference material (read only, never committed):
+- Clone https://github.com/ronihorowitz/rag-example into ~/Documents/langgraph/rag-ferncastle/reference/rag-example. Do not fork it.
+- Find the assignment PDF AI_Agents_Homework_RAG_Ferncastle.pdf in ~/Downloads (search subfolders if needed) and read it fully. If you cannot find it, tell me and stop.
+
+Step 3 - Write CLAUDE.md in the project root with these rules:
+- Supabase: project ref khbsxrgxjdjafwbsnoyr (shared with other exercises, free plan). Orders data is already loaded in schema ferncastle (15/30/42/64 rows). The seed script does "drop schema ferncastle cascade", so the vector store table must live in a SEPARATE schema (ferncastle_rag), never in ferncastle. Never touch other schemas.
+- The Supabase MCP does not work. For any SQL that must run in Supabase, write it to a file and copy it to the clipboard with pbcopy; I run it in the SQL Editor myself.
+- Colab Secrets names only: OPENAI_API_KEY, OPENAI_MODEL, SUPABASE_URL, SUPABASE_KEY (secret key), SUPABASE_DB_URI (session pooler, port 5432, ?sslmode=require). Never ask me for a key or password, never write a key into code, a notebook output, a prompt file or git history.
+- "Today" in the bot is Monday 2027-02-15, defined in exactly one place in the code.
+- The bot's database access is read-only. The current customer is set by the application, never chosen by the model.
+- Notebooks committed without outputs.
+- Before every commit: scan for secrets and show me the list of files. Never force push.
+- Ask me before: rm, sudo, any drop/delete/truncate, anything in Supabase, controlling Chrome or computer use.
+- Local Python is 3.11.
+
+Step 4 - PLAN ONLY (no notebook code yet):
+Read the two reference notebooks and README, the assignment PDF, the policy PDF and the 4 CSVs. Then report to me:
+a) What the reference notebooks do and what we can reuse (chunking settings, embedding model, table, retriever, graph).
+b) A proposed design: chunking, vector store table in schema ferncastle_rag, how the bot reads orders (fixed read-only tools vs SQL), where the arithmetic happens (I prefer deterministic Python, not the model), how the current customer is set, how retrieved chunks and DB rows are logged (needed for T12 evidence).
+c) For each of the 15 tests T1-T15: which policy sections and which DB rows it needs, and check that the expected numbers in the assignment match the data in the CSVs. Report any mismatch.
+d) A numbered list of the next prompts you suggest (02, 03, ...).
+Do not commit or push anything. Do not create Supabase objects.

@@ -1,0 +1,17 @@
+Step 0: Save this exact prompt as prompts/03_index_notebook.txt.
+
+Task: build the indexing part, following your plan (section-based chunks, sections 1.2 and 1.3 in ferncastle_rag.policy_sections, text-embedding-3-small, k=5 later), with direct psycopg only as decided in 02.
+
+1. Write sql/ferncastle_rag_setup.sql: idempotent (create ... if not exists / create or replace), only inside schema ferncastle_rag: extension vector, policy_chunks with HNSW index, policy_sections, match_policy_chunks, row level security on. It must not touch schema ferncastle or any other schema. Copy it to the clipboard with pbcopy and tell me. I will run it in the SQL Editor.
+
+2. Build notebooks/1-index-policy.ipynb (self-contained, runnable in Colab from a fresh session):
+   - Install cell, then secrets from google.colab.userdata (names from CLAUDE.md), never printed.
+   - Get the policy PDF the same way the reference notebook does, or from this public repo's raw GitHub URL. Tell me if this requires a push first.
+   - Load, clean (footer, table of contents), chunk by section with metadata section/title/page, extract 1.2 and 1.3.
+   - Embed and store with psycopg: delete the old rows of ferncastle_rag.policy_chunks only, then insert. Store 1.2 and 1.3 in policy_sections.
+   - Final cell: for each of the 15 test messages T1-T15, run a similarity search (k=5) and print the section numbers and scores, so we can see that retrieval finds the sections listed in your table c).
+   - Leave the notebook without outputs.
+
+3. Run locally, without any API key: the PDF loading, cleaning and chunking code. Show me the list of chunks (section, title, length in characters). Flag any chunk over 1500 characters, and any section from 1.1 to 11 that is missing.
+
+4. Do not commit or push. Report what is done and what I must do next in Colab.

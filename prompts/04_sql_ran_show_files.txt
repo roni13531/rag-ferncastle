@@ -1,0 +1,1 @@
+The setup SQL ran successfully: "ferncastle_rag ready | 0 | 0". Now show me the full list of files that will be committed (git status), and wait for my OK before committing.
