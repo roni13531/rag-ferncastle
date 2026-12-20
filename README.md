@@ -172,18 +172,16 @@ December 22, so the code was written with **Claude Code** instead. Every prompt 
 
 ## Reflection
 
-> **DRAFT: to be edited by Roni.**
->
-> The hardest test was T7: it involves two items and two different rules, and for the sideboard the customer
-> only asks about a dent, so the bot has to work out on its own that the damage report is too late but a
-> return is still possible. It failed in runs 1 and 2 and passed only after I added a generic instruction to
-> check what other remedies the policy still offers. None of the failures came from retrieval: every search
-> the bot made returned the section it needed. A single search with the customer's raw message did miss rules
-> that depend on order facts, which is why the bot reads the order first and then searches once per rule. All
-> the failures came from the model, which either made too few searches (T6, T7) or left out facts it already
-> had (T1, T2, T3, T9, T11, T12). Before Maya puts the bot in front of real customers, I would run every test
-> many times to measure a pass rate, add an automatic check that every date and amount in an answer appears in
-> the run log, take the customer from a real sign-in, and send any real action (returns, refunds,
-> rescheduling) to a person or a separate, audited workflow.
+The hardest test was T7: it involves two items and two different rules, and for the sideboard the customer
+only asks about a dent, so the bot has to work out on its own that the damage report is too late but a
+return is still possible. It failed in runs 1 and 2 and passed only after I added a generic instruction to
+check what other remedies the policy still offers. None of the failures came from retrieval: every search
+the bot made returned the section it needed. A single search with the customer's raw message did miss rules
+that depend on order facts, which is why the bot reads the order first and then searches once per rule. All
+the failures came from the model, which either made too few searches (T6, T7) or left out facts it already
+had (T1, T2, T3, T9, T11, T12). Before Maya puts the bot in front of real customers, I would run every test
+many times to measure a pass rate, add an automatic check that every date and amount in an answer appears in
+the run log, take the customer from a real sign-in, and send any real action (returns, refunds,
+rescheduling) to a person or a separate, audited workflow.
 
 Ferncastle Home, its customers, addresses, phone number and the `ferncastle.example` domain are invented.
