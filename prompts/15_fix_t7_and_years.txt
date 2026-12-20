@@ -1,0 +1,7 @@
+Try one more fix, with these conditions:
+1. Run 2 results stay as results/run2_*.json.
+2. Add one generic line to the checklist, not tailored to T7: when an item cannot get what the customer asked for (for example a claim that is too late), also check whether the policy still allows a return or another remedy for that item, and give it with its deadline and amount.
+3. Add one generic line: search the policy for a rule before calling a calculator that uses it.
+4. Add a years (and months, if simple) option to add_days, so the model never converts years into days itself, with tests.
+5. No policy numbers or rules in the prompt; the existing check must still pass.
+6. Run pytest, show me the summary, the file list and the secret scan, and wait for my OK to commit and push.

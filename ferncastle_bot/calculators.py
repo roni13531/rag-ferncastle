@@ -8,6 +8,7 @@ either the retrieved rule or the order data.
 """
 from __future__ import annotations
 
+import calendar
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Optional
@@ -39,13 +40,29 @@ def _day(d: date) -> dict:
 
 # ---------------------------------------------------------------- dates
 
-def add_days(start_date, days: int, today: date = TODAY) -> dict:
-    """The date `days` calendar days after start_date (start_date + days), with its weekday,
-    and whether today is still on or before it."""
+MONTHS_PER_YEAR = 12   # the calendar, not the policy
+
+
+def _add_months(d: date, months: int) -> date:
+    """Same day of the month, `months` later; clamped to the month's last day
+    (January 31 + 1 month = February 28, February 29 + 12 months = February 28)."""
+    year, month0 = divmod(d.month - 1 + months, MONTHS_PER_YEAR)
+    year += d.year
+    month = month0 + 1
+    last_day = calendar.monthrange(year, month)[1]
+    return date(year, month, min(d.day, last_day))
+
+
+def add_days(start_date, days: int = 0, months: int = 0, years: int = 0, today: date = TODAY) -> dict:
+    """The date that is `years` years, `months` months and `days` days after start_date (in that
+    order: years and months on the calendar, then days), with its weekday, and whether today is
+    still on or before it."""
     start = _date(start_date)
-    end = start + timedelta(days=int(days))
+    end = _add_months(start, int(years) * MONTHS_PER_YEAR + int(months)) + timedelta(days=int(days))
     return {
         "start": _day(start),
+        "years": int(years),
+        "months": int(months),
         "days": int(days),
         "end": _day(end),
         "today": _day(today),
@@ -165,12 +182,15 @@ def _logged(name: str, fn, **inputs):
 
 
 @tool("add_days")
-def add_days_tool(start_date: str, days: int) -> dict:
-    """Add a number of calendar days to a date (YYYY-MM-DD). Returns the end date with its
-    weekday and whether today is still on or before it. Use it for every deadline: return
-    windows, damage reports, price match, free cancellation, mattress trial, ... Take the
-    number of days from the policy, and apply the policy's day-counting rule (Section 1.3)."""
-    return _logged("add_days", add_days, start_date=start_date, days=days)
+def add_days_tool(start_date: str, days: int = 0, months: int = 0, years: int = 0) -> dict:
+    """Add a period to a date (YYYY-MM-DD): days, months and/or years, exactly as the policy
+    states the period (a period in years -> pass years; in months -> months; in days or
+    nights -> days). Never convert years or months into days yourself. Returns the end date
+    with its weekday and whether today is still on or before it. Use it for every deadline and
+    period: return windows, damage reports, price match, free cancellation, trials,
+    warranties, ... Take the period from the policy, and apply the policy's day-counting rule
+    (Section 1.3)."""
+    return _logged("add_days", add_days, start_date=start_date, days=days, months=months, years=years)
 
 
 @tool("days_between")

@@ -96,14 +96,14 @@ def test_today_is_fixed():
 def test_no_policy_numbers_in_the_package():
     """The rules live in the policy, not in the code. Every numeric literal in the package's
     code is checked (strings and comments are not code). Allowed: 0 and 1, the settings TODAY
-    and RETRIEVAL_K in config.py, the 100 in 'percent / 100', digits passed to round(), and
+    and RETRIEVAL_K in config.py, MONTHS_PER_YEAR (the calendar), the 100 in 'percent / 100', digits passed to round(), and
     JSON indent. Anything else, such as 15, 30 or 79, fails."""
     offenders = []
     for path in PACKAGE.glob("*.py"):
         tree = ast.parse(path.read_text())
         allowed_nodes = set()
         for node in ast.walk(tree):
-            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") in ("TODAY", "RETRIEVAL_K") for t in node.targets):
+            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") in ("TODAY", "RETRIEVAL_K", "MONTHS_PER_YEAR") for t in node.targets):
                 allowed_nodes |= {id(n) for n in ast.walk(node)}
             if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "round" and len(node.args) == 2:
                 allowed_nodes.add(id(node.args[1]))
