@@ -1,0 +1,19 @@
+[project]
+name = "ferncastle-bot"
+version = "0.1.0"
+description = "Ferncastle support bot: RAG over the customer policy plus read-only order tools"
+requires-python = ">=3.10"
+dependencies = [
+  "psycopg[binary]>=3.1",
+  "langchain-core>=0.3",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["ferncastle_bot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

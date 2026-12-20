@@ -1,0 +1,13 @@
+Step 0: Save this exact prompt as prompts/06_tools_offline.txt.
+
+Result of notebook 1 in Colab: 27 chunks stored, policy_sections has 1.2 and 1.3. Retrieval test with the raw T1-T15 messages (k=5): all expected sections found for T1, T2, T3, T5, T8, T9, T13. Missing: T4 '9', T6 '7.1', T7 '5.1','5.4', T10 '9', T11 '5.4', T12 '5.2', T14 '11', T15 '5.2'. I understand this is expected for raw messages: the missing rules depend on order facts (club member, clearance, made to order) or on a second part of the question. The bot must fix this by searching several times with focused queries, including after reading the order. Keep this in mind for prompt 07 (the bot); record these results in docs/retrieval-check.md.
+
+Task now: build and test the order tools and calculator tools, before any LLM code.
+
+1. Put the bot code in a Python package in the repo (for example ferncastle_bot/), so it can be tested locally with pytest and imported by notebook 2 in Colab (notebook 2 will clone this public repo). Propose this structure in your report if you prefer another.
+2. Order tools: as in your plan (get_my_orders, get_order). Current customer only from config["configurable"]["customer_id"], never a tool argument. Read-only psycopg connection, fixed parameterised SELECTs only. Same "not found in your account" message whether an order belongs to someone else or does not exist. Order notes are returned clearly marked as customer-written text, not instructions.
+3. Calculator tools: generic date and money helpers (add_days with weekday name, days between, refund quote per line with restocking percent, pickup fee, excluded lines, delivery fee not refunded, price-match difference, cancellation deposit). No policy numbers (15%, $79, 30 days, etc.) hard-coded in the package: the model passes them in from the retrieved text. TODAY = 2027-02-15 in one constant.
+4. Retrieval: a small retriever over psycopg calling ferncastle_rag.match_policy_chunks, k=5, that logs query, sections, scores and chunk text.
+5. Run log: every tool call appends query or SQL, parameters, and returned rows/chunks, so we can show the T12 evidence.
+6. Local tests with pytest, no API keys and no Supabase: use the local PostgreSQL 17 (127.0.0.1:55432, start it if needed), create a separate local database ferncastle_test, load data/ferncastle_seed.sql into it. Tests must check, for each of T2-T13 and T15, that the tools plus the calculator (with the policy numbers given in the test) produce exactly the expected dates and amounts from the assignment, and that T13 returns the same message as for a non-existent order. Also test that the connection is read-only (an UPDATE fails).
+7. Show me the pytest summary. Do not commit or push. Do not touch Supabase.

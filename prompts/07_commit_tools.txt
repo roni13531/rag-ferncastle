@@ -1,0 +1,1 @@
+Commit first. Show me the full list of files to be committed (git status) and the secret scan result, and wait for my OK.
